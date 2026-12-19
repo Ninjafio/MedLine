@@ -5,6 +5,16 @@
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
 
+        @if ($errors->any())
+        <div style="color: red; margin-bottom: 15px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
+
         <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
             @csrf
             <!-- Name -->
@@ -34,12 +44,28 @@
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('Email address')"
+                :label="__('Адрес электронной почты')"
                 :value="old('email')"
                 type="email"
                 required
                 autocomplete="email"
                 placeholder="email@example.com" />
+            <flux:input
+                name="tel"
+                :label="__('Телефон')"
+                :value="old('tel')"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="+7(999)999-99-99" />
+            <flux:input
+                name="login"
+                label="Логин"
+                :value="old('login')"
+                type="text"
+                required
+                autofocus
+                autocomplete="username" />
 
             <!-- Password -->
             <flux:input
